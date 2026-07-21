@@ -12,15 +12,15 @@ const cards = [
 
 export default function CardShowcase() {
   return (
-    <section id="gallery" className="bg-canvas/60 backdrop-blur-md py-24 md:py-32">
+    <section id="gallery" className="bg-canvas/60 backdrop-blur-md dark:bg-primary/80 dark:backdrop-blur-md py-24 md:py-32">
       <div className="max-w-content mx-auto px-6">
         <FadeIn direction="up">
-          <h2 className="text-display-xl font-display text-ink mb-4 text-center">
+          <h2 className="text-display-xl font-display text-ink dark:text-on-primary mb-4 text-center">
             Beautiful designs for every brand
           </h2>
         </FadeIn>
         <FadeIn direction="up" delay={0.1}>
-          <p className="text-body-lg font-body text-ink-mute text-center mb-16 max-w-2xl mx-auto">
+          <p className="text-body-lg font-body text-ink-mute dark:text-on-dark-mute text-center mb-16 max-w-2xl mx-auto">
             A selection of premium business card designs created for SMARTCARD clients.
           </p>
         </FadeIn>
@@ -32,7 +32,7 @@ export default function CardShowcase() {
         >
           {cards.map(({ src, alt }) => (
             <StaggerItem key={src}>
-              <div className="group rounded-xl bg-white/20 backdrop-blur-2xl border border-white/30 shadow-2xl p-4 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300">
+              <div className="group rounded-xl bg-white/20 backdrop-blur-2xl border border-white/30 shadow-2xl p-4 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 dark:bg-white/10 dark:border-white/20">
                 <div className="relative aspect-[3/2] overflow-hidden rounded-lg">
                   <Image
                     src={src}
@@ -41,7 +41,7 @@ export default function CardShowcase() {
                     className="object-contain transition-transform duration-500 group-hover:scale-[1.06]"
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   />
-                  <div className="absolute inset-0 rounded-lg ring-1 ring-inset ring-white/50" />
+                  <div className="absolute inset-0 rounded-lg ring-1 ring-inset ring-white/50 dark:ring-white/30" />
                 </div>
               </div>
             </StaggerItem>

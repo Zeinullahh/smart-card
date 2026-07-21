@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { Menu, X, Volume2, VolumeX } from "lucide-react";
+import { Menu, X, Volume2, VolumeX, Sun, Moon } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useVideoAudio } from "@/components/VideoAudioContext";
+import { useTheme } from "next-themes";
 
 const navLinks = [
   { label: "Features", href: "#features" },
@@ -18,12 +19,15 @@ export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const { isMuted, toggleMute } = useVideoAudio();
+  const { theme, setTheme } = useTheme();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const toggleTheme = () => setTheme(theme === "dark" ? "light" : "dark");
 
   return (
     <motion.header
@@ -59,6 +63,20 @@ export default function Navbar() {
         </div>
 
         <div className="hidden md:flex items-center gap-3">
+          <motion.button
+            type="button"
+            onClick={toggleTheme}
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.4, delay: 0.25, ease: "easeOut" }}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+            className="inline-flex items-center justify-center rounded-full w-11 h-11 bg-white/10 backdrop-blur-md border border-white/20 text-white shadow-lg transition-all hover:bg-white/20"
+          >
+            {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
+          </motion.button>
+
           <motion.button
             type="button"
             onClick={toggleMute}
@@ -116,6 +134,17 @@ export default function Navbar() {
                   {link.label}
                 </motion.a>
               ))}
+              <button
+                type="button"
+                onClick={() => {
+                  toggleTheme();
+                  setMobileOpen(false);
+                }}
+                className="inline-flex items-center justify-center gap-2 rounded-full px-5 py-3 text-button-md font-button-md bg-white/10 backdrop-blur-md border border-white/20 text-white transition-all hover:bg-white/20"
+              >
+                {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+                <span>{theme === "dark" ? "Light mode" : "Dark mode"}</span>
+              </button>
               <button
                 type="button"
                 onClick={() => {
