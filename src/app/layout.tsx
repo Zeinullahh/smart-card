@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
+import { VideoAudioProvider } from "@/components/VideoAudioContext";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -19,8 +20,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={inter.variable}>
-      <body className="font-sans text-ink bg-canvas antialiased">{children}</body>
+    <html lang="en" className={`${inter.variable} bg-transparent`}>
+      <body className="font-sans text-ink bg-transparent antialiased">
+        <VideoAudioProvider>{children}</VideoAudioProvider>
+      </body>
     </html>
   );
 }

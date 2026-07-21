@@ -14,23 +14,18 @@ const cards = [
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen bg-primary overflow-hidden pt-24 pb-16 flex items-center">
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 right-0 w-[70vw] h-[70vw] bg-[radial-gradient(circle_at_top_right,rgba(201,180,250,0.4)_0%,rgba(27,25,56,0.6)_50%,#1b1938_100%)] rounded-full blur-3xl" />
-        <div className="absolute bottom-0 left-0 w-[50vw] h-[50vw] bg-[radial-gradient(circle_at_bottom_left,rgba(14,48,48,0.25)_0%,rgba(27,25,56,0.6)_50%,#1b1938_100%)] rounded-full blur-3xl" />
-      </div>
-
+    <section className="relative min-h-screen overflow-hidden pt-24 pb-16 flex items-center">
       <div className="relative max-w-content mx-auto px-6 py-20">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           <FadeIn direction="left" duration={0.7}>
-            <div className="max-w-2xl">
+            <div className="max-w-2xl bg-black/20 backdrop-blur-md rounded-2xl p-8">
               <p className="text-micro font-strong text-surface-violet-soft mb-4 uppercase tracking-wide">
                 #1 in Kazakhstan
               </p>
-              <h1 className="text-display-xxl font-display text-on-primary mb-6">
+              <h1 className="text-display-xxl font-display text-white mb-6 drop-shadow-sm">
                 Electronic QR & NFC business card
               </h1>
-              <p className="text-body-lg font-body text-on-dark-mute mb-10 max-w-lg">
+              <p className="text-body-lg font-body text-white/80 mb-10 max-w-lg drop-shadow-sm">
                 Digital business cards with Apple Wallet and Google Wallet support. A tool for business and sales — collect contacts and analytics with one tap.
               </p>
               <motion.a

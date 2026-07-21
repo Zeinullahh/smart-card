@@ -34,7 +34,7 @@ const benefits = [
 
 export default function Benefits() {
   return (
-    <section id="benefits" className="bg-canvas-soft py-24 md:py-32">
+    <section id="benefits" className="bg-canvas-soft/90 backdrop-blur-sm py-24 md:py-32">
       <div className="max-w-content mx-auto px-6">
         <FadeIn duration={0.6}>
           <div className="text-center mb-16">
@@ -53,10 +53,10 @@ export default function Benefits() {
               <motion.div
                 whileHover={{
                   y: -10,
-                  boxShadow: "0 24px 48px rgba(27,25,56,0.10)",
+                  boxShadow: "0 24px 48px rgba(27,25,56,0.12)",
                 }}
                 transition={{ duration: 0.25, ease: "easeOut" }}
-                className="group h-full rounded-xl border border-hairline bg-canvas p-8 transition-colors hover:border-surface-violet-soft/40"
+                className="group h-full rounded-xl bg-white/60 backdrop-blur-md border border-white/50 shadow-xl p-8 transition-all hover:bg-white/70"
               >
                 <div className="mb-5 inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-violet-soft/20 text-primary transition-all group-hover:scale-110 group-hover:bg-surface-violet-soft/30">
                   <Icon className="w-6 h-6" />

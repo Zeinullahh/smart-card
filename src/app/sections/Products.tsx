@@ -23,7 +23,7 @@ const products = [
 
 export default function Products() {
   return (
-    <section id="products" className="bg-canvas-soft py-24 md:py-32">
+    <section id="products" className="bg-canvas-soft/90 backdrop-blur-sm py-24 md:py-32">
       <div className="max-w-content mx-auto px-6">
         <FadeIn direction="up" duration={0.6}>
           <div className="text-center mb-16">
@@ -44,15 +44,15 @@ export default function Products() {
           {products.map((product) => (
             <StaggerItem key={product.title}>
               <motion.div
-                className="group rounded-lg border border-hairline bg-canvas p-8 overflow-hidden"
+                className="group rounded-xl bg-white/60 backdrop-blur-md border border-white/50 shadow-xl p-8 overflow-hidden transition-all hover:bg-white/70"
                 whileHover={{
                   scale: 1.02,
                   y: -8,
-                  boxShadow: "0 24px 48px rgba(27,25,56,0.1)",
+                  boxShadow: "0 24px 48px rgba(27,25,56,0.14)",
                 }}
                 transition={{ duration: 0.3 }}
               >
-                <div className="relative w-full h-64 mb-6 overflow-hidden rounded-lg bg-canvas-soft">
+                <div className="relative w-full h-64 mb-6 overflow-hidden rounded-lg bg-white/40">
                   <Image
                     src={product.image}
                     alt={product.title}

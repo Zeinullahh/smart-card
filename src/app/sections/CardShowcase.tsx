@@ -12,7 +12,7 @@ const cards = [
 
 export default function CardShowcase() {
   return (
-    <section id="gallery" className="bg-canvas py-24 md:py-32">
+    <section id="gallery" className="bg-canvas/90 backdrop-blur-sm py-24 md:py-32">
       <div className="max-w-content mx-auto px-6">
         <FadeIn direction="up">
           <h2 className="text-display-xl font-display text-ink mb-4 text-center">
@@ -32,8 +32,8 @@ export default function CardShowcase() {
         >
           {cards.map(({ src, alt }) => (
             <StaggerItem key={src}>
-              <div className="group rounded-xl border border-hairline bg-canvas-soft p-4 hover:shadow-[0_24px_60px_rgba(27,25,56,0.12)] hover:-translate-y-2 hover:border-primary/20 transition-all duration-300">
-                <div className="relative aspect-[3/2] overflow-hidden rounded-lg bg-gradient-to-br from-canvas via-canvas-soft to-surface-violet-soft/20">
+              <div className="group rounded-xl bg-white/60 backdrop-blur-md border border-white/50 shadow-xl p-4 hover:shadow-2xl hover:-translate-y-2 hover:bg-white/70 transition-all duration-300">
+                <div className="relative aspect-[3/2] overflow-hidden rounded-lg bg-gradient-to-br from-white/40 via-canvas-soft to-surface-violet-soft/20">
                   <Image
                     src={src}
                     alt={alt}

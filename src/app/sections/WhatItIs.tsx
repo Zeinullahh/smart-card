@@ -35,7 +35,7 @@ const features = [
 
 export default function WhatItIs() {
   return (
-    <section id="features" className="bg-canvas py-24 md:py-32 overflow-hidden">
+    <section id="features" className="bg-canvas/90 backdrop-blur-sm py-24 md:py-32 overflow-hidden">
       <div className="max-w-content mx-auto px-6">
         <div className="grid md:grid-cols-2 gap-16 items-center">
           <FadeIn direction="left" duration={0.6}>
@@ -84,9 +84,9 @@ export default function WhatItIs() {
           {features.map(({ icon: Icon, title, description }) => (
             <StaggerItem key={title}>
               <motion.div
-                whileHover={{ y: -8, boxShadow: "0 20px 40px rgba(0,0,0,0.08)" }}
+                whileHover={{ y: -8, boxShadow: "0 24px 48px rgba(0,0,0,0.12)" }}
                 transition={{ duration: 0.25, ease: "easeOut" }}
-                className="group rounded-xl border border-hairline bg-canvas-soft p-8 transition-colors hover:bg-canvas"
+                className="group rounded-xl bg-white/60 backdrop-blur-md border border-white/50 shadow-xl p-8 transition-all hover:bg-white/70"
               >
                 <div className="mb-4 inline-flex items-center justify-center w-12 h-12 rounded-lg bg-primary/5 text-primary transition-colors group-hover:bg-primary group-hover:text-on-primary">
                   <Icon className="w-6 h-6" />
