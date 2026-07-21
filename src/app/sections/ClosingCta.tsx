@@ -1,3 +1,5 @@
+"use client";
+
 export default function ClosingCta() {
   return (
     <section id="contact" className="bg-surface-teal-deep py-24 md:py-32">
