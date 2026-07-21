@@ -26,11 +26,11 @@ const partners = [
 
 export default function WhyChooseUs() {
   return (
-    <section id="clients" className="bg-canvas/90 backdrop-blur-sm py-24 md:py-32">
+    <section id="clients" className="bg-canvas/60 backdrop-blur-md py-24 md:py-32">
       <div className="max-w-content mx-auto px-6">
         <div className="grid md:grid-cols-2 gap-16 items-center">
           <FadeIn direction="left">
-            <div className="bg-white/60 backdrop-blur-md border border-white/50 shadow-xl rounded-2xl p-8">
+            <div className="bg-white/20 backdrop-blur-2xl border border-white/30 shadow-2xl rounded-2xl p-8">
               <h2 className="text-display-xl font-display text-ink mb-6">
                 Why companies choose us
               </h2>
@@ -54,7 +54,7 @@ export default function WhyChooseUs() {
           >
             {partners.map((partner) => (
               <StaggerItem key={partner.name}>
-                <div className="group rounded-xl bg-white/60 backdrop-blur-md border border-white/50 shadow-xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:bg-white/70">
+                <div className="group rounded-xl bg-white/20 backdrop-blur-2xl border border-white/30 shadow-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl">
                   <div className="relative h-16 w-full mb-4">
                     <Image
                       src={partner.logo}

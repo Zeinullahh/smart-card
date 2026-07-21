@@ -35,7 +35,7 @@ const features = [
 
 export default function WhatItIs() {
   return (
-    <section id="features" className="bg-canvas/90 backdrop-blur-sm py-24 md:py-32 overflow-hidden">
+    <section id="features" className="bg-canvas/60 backdrop-blur-md py-24 md:py-32 overflow-hidden">
       <div className="max-w-content mx-auto px-6">
         <div className="grid md:grid-cols-2 gap-16 items-center">
           <FadeIn direction="left" duration={0.6}>
@@ -86,9 +86,9 @@ export default function WhatItIs() {
               <motion.div
                 whileHover={{ y: -8, boxShadow: "0 24px 48px rgba(0,0,0,0.12)" }}
                 transition={{ duration: 0.25, ease: "easeOut" }}
-                className="group rounded-xl bg-white/60 backdrop-blur-md border border-white/50 shadow-xl p-8 transition-all hover:bg-white/70"
+                className="group rounded-xl bg-white/20 backdrop-blur-2xl border border-white/30 shadow-2xl p-8 transition-all"
               >
-                <div className="mb-4 inline-flex items-center justify-center w-12 h-12 rounded-lg bg-primary/5 text-primary transition-colors group-hover:bg-primary group-hover:text-on-primary">
+                <div className="mb-4 inline-flex items-center justify-center w-12 h-12 rounded-lg bg-white/30 text-primary transition-colors group-hover:bg-surface-violet-soft/30 group-hover:text-primary">
                   <Icon className="w-6 h-6" />
                 </div>
                 <h3 className="text-display-md font-display text-ink mb-2">{title}</h3>

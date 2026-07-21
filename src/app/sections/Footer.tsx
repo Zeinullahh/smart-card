@@ -9,7 +9,7 @@ const footerLinks = [
 
 export default function Footer() {
   return (
-    <footer className="bg-canvas/90 backdrop-blur-sm py-16 border-t border-white/20">
+    <footer className="bg-canvas/60 backdrop-blur-md py-16 border-t border-white/20">
       <div className="max-w-content mx-auto px-6">
         <div className="grid md:grid-cols-4 gap-10 mb-12">
           <FadeIn direction="up" className="md:col-span-2">

@@ -2,11 +2,11 @@ import { FadeIn } from "@/components/animations";
 
 export default function MissionVision() {
   return (
-    <section className="bg-canvas-soft/90 backdrop-blur-sm py-24 md:py-32">
+    <section className="bg-canvas-soft/60 backdrop-blur-md py-24 md:py-32">
       <div className="max-w-content mx-auto px-6">
         <div className="grid md:grid-cols-2 gap-8">
           <FadeIn direction="up" delay={0.1}>
-            <div className="group rounded-xl bg-white/10 backdrop-blur-md border border-white/20 shadow-2xl text-on-primary p-10 h-full relative overflow-hidden hover:shadow-[0_24px_60px_rgba(27,25,56,0.25)] hover:-translate-y-1 transition-all duration-300">
+            <div className="group rounded-xl bg-white/10 backdrop-blur-2xl border border-white/20 shadow-2xl text-on-primary p-10 h-full relative overflow-hidden hover:shadow-[0_24px_60px_rgba(27,25,56,0.25)] hover:-translate-y-1 transition-all duration-300">
               <div className="absolute -top-20 -right-20 w-60 h-60 bg-gradient-radial from-surface-violet-soft/30 via-transparent to-transparent rounded-full blur-2xl opacity-60 group-hover:opacity-90 transition-opacity duration-500" />
               <div className="relative">
                 <p className="text-micro font-strong text-surface-violet-soft mb-4 uppercase tracking-wide">
@@ -23,7 +23,7 @@ export default function MissionVision() {
           </FadeIn>
 
           <FadeIn direction="up" delay={0.2}>
-            <div className="group rounded-xl bg-white/60 backdrop-blur-md border border-white/50 shadow-xl p-10 h-full relative overflow-hidden hover:shadow-[0_24px_60px_rgba(27,25,56,0.14)] hover:-translate-y-1 hover:bg-white/70 transition-all duration-300">
+            <div className="group rounded-xl bg-white/20 backdrop-blur-2xl border border-white/30 shadow-2xl p-10 h-full relative overflow-hidden hover:shadow-[0_24px_60px_rgba(27,25,56,0.14)] hover:-translate-y-1 transition-all duration-300">
               <div className="absolute -top-20 -right-20 w-60 h-60 bg-gradient-radial from-surface-teal-mid/20 via-transparent to-transparent rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
               <div className="relative">
                 <p className="text-micro font-strong text-primary mb-4 uppercase tracking-wide">

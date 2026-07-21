@@ -98,7 +98,7 @@ export default function BackgroundVideo() {
       `}</style>
       <div className="fixed inset-0 -z-10 overflow-hidden">
         <div id="youtube-background-player" className="absolute inset-0" />
-        <div className="absolute inset-0 bg-black/50" />
+        <div className="absolute inset-0 bg-black/30" />
       </div>
     </>
   );

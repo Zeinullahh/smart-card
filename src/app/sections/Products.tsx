@@ -23,7 +23,7 @@ const products = [
 
 export default function Products() {
   return (
-    <section id="products" className="bg-canvas-soft/90 backdrop-blur-sm py-24 md:py-32">
+    <section id="products" className="bg-canvas-soft/60 backdrop-blur-md py-24 md:py-32">
       <div className="max-w-content mx-auto px-6">
         <FadeIn direction="up" duration={0.6}>
           <div className="text-center mb-16">
@@ -44,7 +44,7 @@ export default function Products() {
           {products.map((product) => (
             <StaggerItem key={product.title}>
               <motion.div
-                className="group rounded-xl bg-white/60 backdrop-blur-md border border-white/50 shadow-xl p-8 overflow-hidden transition-all hover:bg-white/70"
+                className="group rounded-xl bg-white/20 backdrop-blur-2xl border border-white/30 shadow-2xl p-8 overflow-hidden transition-all"
                 whileHover={{
                   scale: 1.02,
                   y: -8,
@@ -52,13 +52,14 @@ export default function Products() {
                 }}
                 transition={{ duration: 0.3 }}
               >
-                <div className="relative w-full h-64 mb-6 overflow-hidden rounded-lg bg-white/40">
+                <div className="relative w-full h-64 mb-6 overflow-hidden rounded-lg group">
                   <Image
                     src={product.image}
                     alt={product.title}
                     fill
-                    className="object-contain transition-transform duration-500 group-hover:scale-110"
+                    className="object-contain opacity-90 transition-all duration-500 group-hover:scale-110 group-hover:opacity-100"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-br from-white/25 via-white/5 to-transparent transition-opacity duration-300 group-hover:opacity-0" />
                 </div>
                 <h3 className="text-display-lg font-display text-ink mb-4">
                   {product.title}

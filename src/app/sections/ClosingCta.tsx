@@ -4,7 +4,7 @@ import { FadeIn, StaggerContainer, StaggerItem } from "@/components/animations";
 
 export default function ClosingCta() {
   return (
-    <section id="contact" className="bg-surface-teal-deep/90 backdrop-blur-md py-24 md:py-32 relative overflow-hidden">
+    <section id="contact" className="bg-surface-teal-deep/80 backdrop-blur-md py-24 md:py-32 relative overflow-hidden">
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-0 left-1/4 w-[50vw] h-[50vw] bg-gradient-radial from-surface-teal-mid/40 via-transparent to-transparent rounded-full blur-3xl" />
         <div className="absolute bottom-0 right-1/4 w-[40vw] h-[40vw] bg-gradient-radial from-surface-violet-soft/10 via-transparent to-transparent rounded-full blur-3xl" />
@@ -35,27 +35,27 @@ export default function ClosingCta() {
               <input
                 type="text"
                 placeholder="Your name"
-                className="w-full rounded-md bg-white/10 backdrop-blur-md border border-white/20 text-white px-4 py-3 text-body-md font-body placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-surface-teal-mid focus:border-transparent transition-shadow duration-200"
+                className="w-full rounded-md bg-white/10 backdrop-blur-2xl border border-white/20 text-white px-4 py-3 text-body-md font-body placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-surface-teal-mid focus:border-transparent transition-shadow duration-200"
               />
             </StaggerItem>
             <StaggerItem>
               <input
                 type="text"
                 placeholder="Phone or email"
-                className="w-full rounded-md bg-white/10 backdrop-blur-md border border-white/20 text-white px-4 py-3 text-body-md font-body placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-surface-teal-mid focus:border-transparent transition-shadow duration-200"
+                className="w-full rounded-md bg-white/10 backdrop-blur-2xl border border-white/20 text-white px-4 py-3 text-body-md font-body placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-surface-teal-mid focus:border-transparent transition-shadow duration-200"
               />
             </StaggerItem>
             <StaggerItem>
               <textarea
                 rows={4}
                 placeholder="Your question"
-                className="w-full rounded-md bg-white/10 backdrop-blur-md border border-white/20 text-white px-4 py-3 text-body-md font-body placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-surface-teal-mid focus:border-transparent transition-shadow duration-200 resize-none"
+                className="w-full rounded-md bg-white/10 backdrop-blur-2xl border border-white/20 text-white px-4 py-3 text-body-md font-body placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-surface-teal-mid focus:border-transparent transition-shadow duration-200 resize-none"
               />
             </StaggerItem>
             <StaggerItem>
               <button
                 type="submit"
-                className="w-full rounded-md px-6 py-3 bg-white/20 backdrop-blur-md border border-white/30 text-white text-button-md font-button-md hover:shadow-[0_12px_40px_rgba(255,255,255,0.18)] hover:scale-[1.02] active:scale-[0.99] transition-all duration-200"
+                className="w-full rounded-md px-6 py-3 bg-white/20 backdrop-blur-2xl border border-white/30 text-white text-button-md font-button-md hover:shadow-[0_12px_40px_rgba(255,255,255,0.18)] hover:scale-[1.02] active:scale-[0.99] transition-all duration-200"
               >
                 Send request
               </button>
