@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { FadeIn, StaggerContainer, StaggerItem } from "@/components/animations";
 
 const cards = [
   { src: "/business_cards/aurora_card.png", alt: "Aurora Design business card" },
@@ -13,31 +14,39 @@ export default function CardShowcase() {
   return (
     <section id="gallery" className="bg-canvas py-24 md:py-32">
       <div className="max-w-content mx-auto px-6">
-        <h2 className="text-display-xl font-display text-ink mb-4 text-center">
-          Beautiful designs for every brand
-        </h2>
-        <p className="text-body-lg font-body text-ink-mute text-center mb-16 max-w-2xl mx-auto">
-          A selection of premium business card designs created for SMARTCARD clients.
-        </p>
+        <FadeIn direction="up">
+          <h2 className="text-display-xl font-display text-ink mb-4 text-center">
+            Beautiful designs for every brand
+          </h2>
+        </FadeIn>
+        <FadeIn direction="up" delay={0.1}>
+          <p className="text-body-lg font-body text-ink-mute text-center mb-16 max-w-2xl mx-auto">
+            A selection of premium business card designs created for SMARTCARD clients.
+          </p>
+        </FadeIn>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <StaggerContainer
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          staggerChildren={0.1}
+          delayChildren={0.2}
+        >
           {cards.map(({ src, alt }) => (
-            <div
-              key={src}
-              className="group rounded-lg border border-hairline bg-canvas-soft p-4 hover:shadow-lg transition-shadow"
-            >
-              <div className="relative aspect-[3/2] overflow-hidden rounded-md">
-                <Image
-                  src={src}
-                  alt={alt}
-                  fill
-                  className="object-contain transition-transform group-hover:scale-[1.02]"
-                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                />
+            <StaggerItem key={src}>
+              <div className="group rounded-xl border border-hairline bg-canvas-soft p-4 hover:shadow-[0_24px_60px_rgba(27,25,56,0.12)] hover:-translate-y-2 hover:border-primary/20 transition-all duration-300">
+                <div className="relative aspect-[3/2] overflow-hidden rounded-lg bg-gradient-to-br from-canvas via-canvas-soft to-surface-violet-soft/20">
+                  <Image
+                    src={src}
+                    alt={alt}
+                    fill
+                    className="object-contain transition-transform duration-500 group-hover:scale-[1.06]"
+                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  />
+                  <div className="absolute inset-0 rounded-lg ring-1 ring-inset ring-white/50" />
+                </div>
               </div>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );

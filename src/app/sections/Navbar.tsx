@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { Menu, X } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
   { label: "Features", href: "#features" },
@@ -22,35 +23,52 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const bg = scrolled ? "bg-canvas shadow-sm" : "bg-primary";
+  const bg = scrolled ? "bg-canvas shadow-[0_1px_3px_rgba(0,0,0,0.08)]" : "bg-primary";
   const text = scrolled ? "text-ink" : "text-on-primary";
   const ctaBg = scrolled ? "bg-primary text-on-primary" : "bg-surface-violet-soft text-primary";
 
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-colors ${bg}`}>
+    <motion.header
+      initial={{ y: -24, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${bg}`}
+    >
       <nav className="max-w-content mx-auto px-6 py-4 flex items-center justify-between">
-        <a href="#" className={`text-heading-lg font-display tracking-tight ${text}`}>
+        <motion.a
+          href="#"
+          className={`text-heading-lg font-display tracking-tight ${text}`}
+          whileHover={{ scale: 1.02 }}
+          transition={{ duration: 0.2 }}
+        >
           SMARTCARD
-        </a>
+        </motion.a>
 
         <div className="hidden md:flex items-center gap-8">
-          {navLinks.map((link) => (
-            <a
+          {navLinks.map((link, i) => (
+            <motion.a
               key={link.href}
               href={link.href}
-              className={`text-body-md font-body transition-opacity hover:opacity-70 ${text}`}
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.4, delay: 0.05 + i * 0.05, ease: "easeOut" }}
+              className={`group relative text-body-md font-body transition-colors hover:opacity-70 ${text}`}
             >
               {link.label}
-            </a>
+              <span className="absolute -bottom-1 left-0 h-px w-0 bg-current transition-all duration-300 group-hover:w-full" />
+            </motion.a>
           ))}
         </div>
 
-        <a
+        <motion.a
           href="#contact"
-          className={`hidden md:inline-flex items-center rounded-full px-5 py-3 text-button-md font-button-md transition-colors hover:opacity-90 ${ctaBg}`}
+          initial={{ opacity: 0, scale: 0.95 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.4, delay: 0.35, ease: "easeOut" }}
+          className={`hidden md:inline-flex items-center rounded-full px-5 py-3 text-button-md font-button-md transition-all hover:scale-105 hover:opacity-90 ${ctaBg}`}
         >
           Order now
-        </a>
+        </motion.a>
 
         <button
           className={`md:hidden p-2 ${text}`}
@@ -61,28 +79,43 @@ export default function Navbar() {
         </button>
       </nav>
 
-      {mobileOpen && (
-        <div className={`md:hidden px-6 pb-6 ${bg}`}>
-          <div className="flex flex-col gap-4">
-            {navLinks.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                className={`text-body-md font-body ${text}`}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.25, ease: "easeInOut" }}
+            className={`md:hidden overflow-hidden ${bg}`}
+          >
+            <div className="px-6 pb-6 flex flex-col gap-4">
+              {navLinks.map((link, i) => (
+                <motion.a
+                  key={link.href}
+                  href={link.href}
+                  initial={{ opacity: 0, x: -12 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.25, delay: i * 0.05 }}
+                  className={`text-body-md font-body ${text}`}
+                  onClick={() => setMobileOpen(false)}
+                >
+                  {link.label}
+                </motion.a>
+              ))}
+              <motion.a
+                href="#contact"
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.25, delay: 0.25 }}
+                className={`inline-flex items-center justify-center rounded-full px-5 py-3 text-button-md font-button-md ${ctaBg}`}
                 onClick={() => setMobileOpen(false)}
               >
-                {link.label}
-              </a>
-            ))}
-            <a
-              href="#contact"
-              className={`inline-flex items-center justify-center rounded-full px-5 py-3 text-button-md font-button-md ${ctaBg}`}
-            >
-              Order now
-            </a>
-          </div>
-        </div>
-      )}
-    </header>
+                Order now
+              </motion.a>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </motion.header>
   );
 }

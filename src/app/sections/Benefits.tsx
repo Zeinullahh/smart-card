@@ -1,4 +1,8 @@
+"use client";
+
+import { motion } from "framer-motion";
 import { BadgePercent, Wallet, Truck, Palette, ShieldCheck } from "lucide-react";
+import { FadeIn, StaggerContainer, StaggerItem } from "@/components/animations";
 
 const benefits = [
   {
@@ -32,25 +36,37 @@ export default function Benefits() {
   return (
     <section id="benefits" className="bg-canvas-soft py-24 md:py-32">
       <div className="max-w-content mx-auto px-6">
-        <h2 className="text-display-xl font-display text-ink mb-4 text-center">
-          Why SMARTCARD is the smart choice
-        </h2>
-        <p className="text-body-lg font-body text-ink-mute text-center mb-16 max-w-2xl mx-auto">
-          A premium experience without the premium price tag.
-        </p>
+        <FadeIn duration={0.6}>
+          <div className="text-center mb-16">
+            <h2 className="text-display-xl font-display text-ink mb-4">
+              Why SMARTCARD is the smart choice
+            </h2>
+            <p className="text-body-lg font-body text-ink-mute max-w-2xl mx-auto">
+              A premium experience without the premium price tag.
+            </p>
+          </div>
+        </FadeIn>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <StaggerContainer className="grid md:grid-cols-2 lg:grid-cols-3 gap-6" staggerChildren={0.1} delayChildren={0.15}>
           {benefits.map(({ icon: Icon, title, description }) => (
-            <div
-              key={title}
-              className="rounded-lg border border-hairline bg-canvas p-8 hover:shadow-md transition-shadow"
-            >
-              <Icon className="w-8 h-8 text-primary mb-5" />
-              <h3 className="text-display-md font-display text-ink mb-3">{title}</h3>
-              <p className="text-body-md font-body text-ink-mute">{description}</p>
-            </div>
+            <StaggerItem key={title}>
+              <motion.div
+                whileHover={{
+                  y: -10,
+                  boxShadow: "0 24px 48px rgba(27,25,56,0.10)",
+                }}
+                transition={{ duration: 0.25, ease: "easeOut" }}
+                className="group h-full rounded-xl border border-hairline bg-canvas p-8 transition-colors hover:border-surface-violet-soft/40"
+              >
+                <div className="mb-5 inline-flex items-center justify-center w-12 h-12 rounded-full bg-surface-violet-soft/20 text-primary transition-all group-hover:scale-110 group-hover:bg-surface-violet-soft/30">
+                  <Icon className="w-6 h-6" />
+                </div>
+                <h3 className="text-display-md font-display text-ink mb-3">{title}</h3>
+                <p className="text-body-md font-body text-ink-mute">{description}</p>
+              </motion.div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );

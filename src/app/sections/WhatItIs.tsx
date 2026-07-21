@@ -1,4 +1,9 @@
+"use client";
+
+import Image from "next/image";
+import { motion } from "framer-motion";
 import { Smartphone, QrCode, BarChart3 } from "lucide-react";
+import { FadeIn, StaggerContainer, StaggerItem } from "@/components/animations";
 
 const items = [
   "Your photo",
@@ -10,52 +15,88 @@ const items = [
   "Address with QR code and link",
 ];
 
+const features = [
+  {
+    icon: Smartphone,
+    title: "Works on every screen",
+    description: "100% responsive on desktop, tablet, and phone.",
+  },
+  {
+    icon: QrCode,
+    title: "Instant sharing",
+    description: "Share with a tap, scan, or link. NFC and QR included.",
+  },
+  {
+    icon: BarChart3,
+    title: "Visitor analytics",
+    description: "Full statistics for owners, including page visit counts.",
+  },
+];
+
 export default function WhatItIs() {
   return (
-    <section id="features" className="bg-canvas py-24 md:py-32">
+    <section id="features" className="bg-canvas py-24 md:py-32 overflow-hidden">
       <div className="max-w-content mx-auto px-6">
-        <div className="grid md:grid-cols-2 gap-16 items-start">
-          <div>
-            <h2 className="text-display-xl font-display text-ink mb-6">
-              Everything about you on one page
-            </h2>
-            <p className="text-body-lg font-body text-ink-mute mb-8">
-              SMARTCARD unites all the information you want to share on a single page.
-            </p>
-            <ul className="space-y-3">
-              {items.map((item) => (
-                <li key={item} className="flex items-center gap-3 text-body-md font-body text-ink">
-                  <span className="w-2 h-2 rounded-full bg-surface-violet-soft" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div className="grid md:grid-cols-2 gap-16 items-center">
+          <FadeIn direction="left" duration={0.6}>
+            <div className="max-w-xl">
+              <h2 className="text-display-xl font-display text-ink mb-6">
+                Everything about you on one page
+              </h2>
+              <p className="text-body-lg font-body text-ink-mute mb-8">
+                SMARTCARD unites all the information you want to share on a single page.
+              </p>
+              <StaggerContainer className="space-y-3" staggerChildren={0.06} delayChildren={0.1}>
+                {items.map((item) => (
+                  <StaggerItem key={item}>
+                    <li className="flex items-center gap-3 text-body-md font-body text-ink">
+                      <span className="w-2 h-2 rounded-full bg-surface-violet-soft flex-shrink-0" />
+                      {item}
+                    </li>
+                  </StaggerItem>
+                ))}
+              </StaggerContainer>
+            </div>
+          </FadeIn>
 
-          <div className="grid gap-6">
-            <div className="rounded-lg border border-hairline bg-canvas-soft p-6">
-              <Smartphone className="w-8 h-8 text-primary mb-4" />
-              <h3 className="text-display-md font-display text-ink mb-2">Works on every screen</h3>
-              <p className="text-body-md font-body text-ink-mute">
-                100% responsive on desktop, tablet, and phone.
-              </p>
-            </div>
-            <div className="rounded-lg border border-hairline bg-canvas-soft p-6">
-              <QrCode className="w-8 h-8 text-primary mb-4" />
-              <h3 className="text-display-md font-display text-ink mb-2">Instant sharing</h3>
-              <p className="text-body-md font-body text-ink-mute">
-                Share with a tap, scan, or link. NFC and QR included.
-              </p>
-            </div>
-            <div className="rounded-lg border border-hairline bg-canvas-soft p-6">
-              <BarChart3 className="w-8 h-8 text-primary mb-4" />
-              <h3 className="text-display-md font-display text-ink mb-2">Visitor analytics</h3>
-              <p className="text-body-md font-body text-ink-mute">
-                Full statistics for owners, including page visit counts.
-              </p>
-            </div>
+          <div className="relative">
+            <FadeIn direction="right" duration={0.7} delay={0.2}>
+              <div className="relative mx-auto w-[280px] md:w-[320px]">
+                <motion.div
+                  animate={{ y: [0, -12, 0] }}
+                  transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                >
+                  <Image
+                    src="/assets/images/intro-img.png"
+                    alt="SMARTCARD digital profile on a phone"
+                    width={320}
+                    height={490}
+                    className="object-contain drop-shadow-[0_24px_48px_rgba(27,25,56,0.18)]"
+                    priority
+                  />
+                </motion.div>
+              </div>
+            </FadeIn>
           </div>
         </div>
+
+        <StaggerContainer className="grid md:grid-cols-3 gap-6 mt-24" staggerChildren={0.12} delayChildren={0.1}>
+          {features.map(({ icon: Icon, title, description }) => (
+            <StaggerItem key={title}>
+              <motion.div
+                whileHover={{ y: -8, boxShadow: "0 20px 40px rgba(0,0,0,0.08)" }}
+                transition={{ duration: 0.25, ease: "easeOut" }}
+                className="group rounded-xl border border-hairline bg-canvas-soft p-8 transition-colors hover:bg-canvas"
+              >
+                <div className="mb-4 inline-flex items-center justify-center w-12 h-12 rounded-lg bg-primary/5 text-primary transition-colors group-hover:bg-primary group-hover:text-on-primary">
+                  <Icon className="w-6 h-6" />
+                </div>
+                <h3 className="text-display-md font-display text-ink mb-2">{title}</h3>
+                <p className="text-body-md font-body text-ink-mute">{description}</p>
+              </motion.div>
+            </StaggerItem>
+          ))}
+        </StaggerContainer>
       </div>
     </section>
   );
