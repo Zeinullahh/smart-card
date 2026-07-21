@@ -1,0 +1,44 @@
+import Image from "next/image";
+
+const cards = [
+  { src: "/business_cards/aurora_card.png", alt: "Aurora Design business card" },
+  { src: "/business_cards/echo_card.png", alt: "Echo Studios business card" },
+  { src: "/business_cards/meridian_card.png", alt: "Meridian Group business card" },
+  { src: "/business_cards/nexus_card.png", alt: "Nexus business card" },
+  { src: "/business_cards/prism_card.png", alt: "Prism Labs business card" },
+  { src: "/business_cards/volt_card.png", alt: "Volt Agency business card" },
+];
+
+export default function CardShowcase() {
+  return (
+    <section id="gallery" className="bg-canvas py-24 md:py-32">
+      <div className="max-w-content mx-auto px-6">
+        <h2 className="text-display-xl font-display text-ink mb-4 text-center">
+          Beautiful designs for every brand
+        </h2>
+        <p className="text-body-lg font-body text-ink-mute text-center mb-16 max-w-2xl mx-auto">
+          A selection of premium business card designs created for SMARTCARD clients.
+        </p>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {cards.map(({ src, alt }) => (
+            <div
+              key={src}
+              className="group rounded-lg border border-hairline bg-canvas-soft p-4 hover:shadow-lg transition-shadow"
+            >
+              <div className="relative aspect-[3/2] overflow-hidden rounded-md">
+                <Image
+                  src={src}
+                  alt={alt}
+                  fill
+                  className="object-contain transition-transform group-hover:scale-[1.02]"
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
