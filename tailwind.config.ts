@@ -21,6 +21,10 @@ const config: Config = {
         "surface-violet-soft": "#c9b4fa",
         "surface-teal-deep": "#0e3030",
         "surface-teal-mid": "#155555",
+        /* Short aliases for the same DESIGN.md tokens */
+        "violet-soft": "#c9b4fa",
+        "teal-deep": "#0e3030",
+        "teal-mid": "#155555",
         hairline: "#e8e4dd",
         "hairline-dark": "#3f3a52",
         "on-dark-mute": "#bcbac9",

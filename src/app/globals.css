@@ -6,6 +6,32 @@
   html {
     scroll-behavior: smooth;
   }
+
+  body {
+    /* Inter variable is loaded via next/font in layout.tsx (--font-inter);
+       this stack mirrors theme.fontFamily.sans as a fallback. */
+    font-family: var(--font-inter), system-ui, -apple-system,
+      "BlinkMacSystemFont", "Segoe UI", Roboto, sans-serif;
+    /* Superhumon system: body text sits at the sub-default weight 460 */
+    font-weight: 460;
+    text-rendering: optimizeLegibility;
+    /* Keep the page background transparent so the fixed background
+       video shows through everywhere. */
+    background-color: transparent;
+  }
+
+  ::selection {
+    background-color: #1b1938;
+    color: #ffffff;
+  }
+
+  /* Respect users who prefer reduced motion: the background video is
+     decorative, so smooth scrolling is the only thing we tone down here. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
 }
 
 @layer utilities {

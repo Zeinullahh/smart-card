@@ -1,51 +1,76 @@
-import Image from "next/image";
-import { FadeIn, StaggerContainer, StaggerItem } from "@/components/animations";
+"use client";
 
-const cards = [
-  { src: "/business_cards/aurora_card.png", alt: "Aurora Design business card" },
-  { src: "/business_cards/echo_card.png", alt: "Echo Studios business card" },
-  { src: "/business_cards/meridian_card.png", alt: "Meridian Group business card" },
-  { src: "/business_cards/nexus_card.png", alt: "Nexus business card" },
-  { src: "/business_cards/prism_card.png", alt: "Prism Labs business card" },
-  { src: "/business_cards/volt_card.png", alt: "Volt Agency business card" },
+import { FadeIn, StaggerContainer, StaggerItem } from "@/components/animations";
+import { useLanguage } from "@/components/LanguageContext";
+
+const cardKeys = [
+  "aurora",
+  "echo",
+  "meridian",
+  "nexus",
+  "prism",
+  "volt",
+] as const;
+
+const tilts = [
+  "md:-rotate-2",
+  "md:rotate-1 md:-translate-y-4",
+  "md:-rotate-1",
+  "md:rotate-2 md:-translate-y-4",
+  "md:-rotate-1",
+  "md:rotate-2",
 ];
 
 export default function CardShowcase() {
+  const { t } = useLanguage();
+
   return (
-    <section id="gallery" className="bg-canvas/60 backdrop-blur-md dark:bg-primary/80 dark:backdrop-blur-md py-24 md:py-32">
+    <section
+      id="gallery"
+      className="bg-white/25 backdrop-blur-2xl backdrop-saturate-150 dark:bg-[#1b1938]/50 py-24 md:py-32"
+    >
       <div className="max-w-content mx-auto px-6">
         <FadeIn direction="up">
           <h2 className="text-display-xl font-display text-ink dark:text-on-primary mb-4 text-center">
-            Beautiful designs for every brand
+            {t.gallery.title}
           </h2>
         </FadeIn>
         <FadeIn direction="up" delay={0.1}>
           <p className="text-body-lg font-body text-ink-mute dark:text-on-dark-mute text-center mb-16 max-w-2xl mx-auto">
-            A selection of premium business card designs created for SMARTCARD clients.
+            {t.gallery.subtitle}
           </p>
         </FadeIn>
 
         <StaggerContainer
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-          staggerChildren={0.1}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-14 justify-items-center"
+          staggerChildren={0.12}
           delayChildren={0.2}
         >
-          {cards.map(({ src, alt }) => (
-            <StaggerItem key={src}>
-              <div className="group rounded-xl bg-white/20 backdrop-blur-2xl border border-white/30 shadow-2xl p-4 hover:shadow-2xl hover:-translate-y-2 transition-all duration-300 dark:bg-white/10 dark:border-white/20">
-                <div className="relative aspect-[3/2] overflow-hidden rounded-lg">
-                  <Image
-                    src={src}
-                    alt={alt}
-                    fill
-                    className="object-contain transition-transform duration-500 group-hover:scale-[1.06]"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                  />
-                  <div className="absolute inset-0 rounded-lg ring-1 ring-inset ring-white/50 dark:ring-white/30" />
+          {cardKeys.map((key, i) => {
+            const { name, alt, caption } = t.gallery.cards[key];
+            return (
+              <StaggerItem key={key}>
+                <div className={`group flex flex-col items-center ${tilts[i]}`}>
+                  <div className="w-[280px] sm:w-[300px] lg:w-[320px] transition duration-300 group-hover:brightness-110 group-hover:-translate-y-2">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={`/business_cards/${key}_card.png`}
+                      alt={alt}
+                      className="block w-full h-auto"
+                    />
+                  </div>
+                  <div className="mt-6 text-center">
+                    <h3 className="text-heading-lg font-display text-ink dark:text-on-primary">
+                      {name}
+                    </h3>
+                    <p className="mt-2 max-w-[280px] text-body-md font-body text-ink-mute dark:text-on-dark-mute">
+                      {caption}
+                    </p>
+                  </div>
                 </div>
-              </div>
-            </StaggerItem>
-          ))}
+              </StaggerItem>
+            );
+          })}
         </StaggerContainer>
       </div>
     </section>

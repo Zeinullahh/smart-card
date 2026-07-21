@@ -3,9 +3,10 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import { VideoAudioProvider } from "@/components/VideoAudioContext";
 import ThemeProvider from "@/components/ThemeProvider";
+import { LanguageProvider } from "@/components/LanguageContext";
 
 const inter = Inter({
-  subsets: ["latin"],
+  subsets: ["latin", "cyrillic"],
   variable: "--font-inter",
   display: "swap",
 });
@@ -24,7 +25,9 @@ export default function RootLayout({
     <html lang="en" className={`${inter.variable} bg-transparent`} suppressHydrationWarning>
       <body className="font-sans text-ink bg-transparent antialiased">
         <ThemeProvider>
-          <VideoAudioProvider>{children}</VideoAudioProvider>
+          <LanguageProvider>
+            <VideoAudioProvider>{children}</VideoAudioProvider>
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>

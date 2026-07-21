@@ -5,7 +5,6 @@ import Benefits from "./sections/Benefits";
 import WhyChooseUs from "./sections/WhyChooseUs";
 import Products from "./sections/Products";
 import CardShowcase from "./sections/CardShowcase";
-import MissionVision from "./sections/MissionVision";
 import ClosingCta from "./sections/ClosingCta";
 import Footer from "./sections/Footer";
 import BackgroundVideo from "@/components/BackgroundVideo";
@@ -21,7 +20,6 @@ export default function Home() {
       <WhyChooseUs />
       <Products />
       <CardShowcase />
-      <MissionVision />
       <ClosingCta />
       <Footer />
     </main>

@@ -1,89 +1,84 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
-import { FadeIn } from "@/components/animations/FadeIn";
+import { useLanguage } from "@/components/LanguageContext";
+import {
+  GlassBusinessCard,
+  type GlassCardVariant,
+} from "@/components/GlassBusinessCard";
 
-const cards = [
-  { src: "/business_cards/aurora_card.png", alt: "Aurora business card", x: -32, y: 8, rotate: -14, scale: 1, z: 10 },
-  { src: "/business_cards/echo_card.png", alt: "Echo business card", x: 30, y: -4, rotate: 10, scale: 0.95, z: 20 },
-  { src: "/business_cards/meridian_card.png", alt: "Meridian business card", x: -12, y: 32, rotate: -4, scale: 1.05, z: 30 },
-  { src: "/business_cards/nexus_card.png", alt: "Nexus business card", x: 20, y: 26, rotate: 8, scale: 0.95, z: 20 },
-  { src: "/business_cards/volt_card.png", alt: "Volt business card", x: -26, y: -22, rotate: -10, scale: 0.9, z: 10 },
+const cards: { variant: GlassCardVariant; rotate: string }[] = [
+  { variant: "aurora", rotate: "-4deg" },
+  { variant: "nexus", rotate: "0deg" },
+  { variant: "prism", rotate: "4deg" },
 ];
 
 export default function Hero() {
+  const { t } = useLanguage();
+
   return (
-    <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden pt-28 pb-20">
-      <div className="relative z-10 max-w-content mx-auto px-6 w-full">
-        <div className="flex flex-col items-center text-center mb-6 md:mb-10">
-          <FadeIn direction="up" duration={0.6}>
-            <p className="text-micro font-strong text-surface-violet-soft mb-4 uppercase tracking-widest">
-              #1 in Kazakhstan
-            </p>
-          </FadeIn>
-          <FadeIn direction="up" duration={0.6} delay={0.1}>
-            <h1 className="text-display-xxl md:text-[84px] font-display text-white mb-6 leading-[0.95] drop-shadow-lg">
-              Electronic QR & NFC<br />business card
-            </h1>
-          </FadeIn>
-          <FadeIn direction="up" duration={0.6} delay={0.2}>
-            <p className="text-body-lg md:text-xl font-body text-white/80 mb-10 max-w-2xl drop-shadow-md">
-              Digital business cards with Apple Wallet and Google Wallet support. A tool for business and sales — collect contacts and analytics with one tap.
-            </p>
-          </FadeIn>
-          <FadeIn direction="up" duration={0.6} delay={0.3}>
-            <motion.a
-              href="#contact"
-              className="inline-flex items-center rounded-full px-8 py-4 text-button-md font-button-md bg-surface-violet-soft text-primary"
-              whileHover={{ scale: 1.05, boxShadow: "0 10px 40px rgba(201,180,250,0.35)" }}
-              whileTap={{ scale: 0.98 }}
-              transition={{ duration: 0.2 }}
-            >
-              Order now
-            </motion.a>
-          </FadeIn>
-        </div>
+    <section className="relative min-h-screen overflow-hidden">
+      <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-6xl flex-col items-center px-6 pb-16 pt-[15vh] text-center">
+        <motion.h1
+          initial={{ opacity: 0, y: 28 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7 }}
+          className="mb-6 text-5xl leading-[0.98] tracking-[-0.02em] text-white [font-weight:540] drop-shadow-[0_4px_32px_rgba(0,0,0,0.6)] md:text-7xl"
+        >
+          {t.hero.title}
+        </motion.h1>
 
-        <div className="relative w-full max-w-5xl mx-auto h-[320px] sm:h-[400px] md:h-[500px] lg:h-[580px]">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[260px] h-[260px] sm:w-[340px] sm:h-[340px] md:w-[460px] md:h-[460px] bg-surface-violet-soft/20 rounded-full blur-[100px]" />
+        <motion.p
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.12 }}
+          className="mb-10 max-w-xl text-lg leading-relaxed text-white/80 [font-weight:460] drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)] md:text-xl"
+        >
+          {t.hero.subtitle}
+        </motion.p>
 
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.7, delay: 0.24 }}
+        >
+          <motion.a
+            href="#contact"
+            className="inline-flex items-center rounded-full bg-[#c9b4fa] px-9 py-4 text-base font-bold leading-none text-[#1b1938] shadow-[0_10px_40px_rgba(201,180,250,0.35)] transition-colors duration-200 hover:bg-[#d8c6fc]"
+            whileHover={{
+              scale: 1.05,
+              boxShadow: "0 14px 52px rgba(201,180,250,0.5)",
+            }}
+            whileTap={{ scale: 0.97 }}
+            transition={{ duration: 0.2 }}
+          >
+            {t.hero.cta}
+          </motion.a>
+        </motion.div>
+
+        {/* Cards in an organized row: 3 on desktop, 1 on mobile */}
+        <div className="mt-16 flex w-full items-center justify-center gap-6 lg:gap-10">
           {cards.map((card, i) => (
-            <div
-              key={card.alt}
-              className="absolute top-1/2 left-1/2 will-change-transform"
-              style={{
-                transform: `translate(calc(${card.x}% - 50%), calc(${card.y}% - 50%))`,
-                zIndex: card.z,
+            <motion.div
+              key={card.variant}
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{
+                duration: 0.6,
+                delay: 0.5 + i * 0.15,
+                ease: "easeOut",
               }}
+              style={{ rotate: card.rotate }}
+              className={`transition duration-300 hover:brightness-110 ${
+                i === 0
+                  ? "w-[240px] sm:w-[280px] lg:w-[300px] xl:w-[340px]"
+                  : i === 1
+                    ? "hidden md:block md:w-[280px] lg:w-[320px] xl:w-[360px]"
+                    : "hidden md:block md:w-[280px] lg:w-[300px] xl:w-[340px]"
+              }`}
             >
-              <motion.div
-                initial={{ opacity: 0, scale: 0.7, rotate: card.rotate - 10 }}
-                whileInView={{ opacity: 1, scale: card.scale, rotate: card.rotate }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: 0.4 + i * 0.12, ease: "easeOut" }}
-                whileHover={{ scale: card.scale * 1.06, rotate: 0, zIndex: 100 }}
-                className="group"
-              >
-                <motion.div
-                  animate={{ y: [0, -10 - i * 2, 0] }}
-                  transition={{ duration: 4 + i * 0.5, repeat: Infinity, ease: "easeInOut" }}
-                  className="relative"
-                >
-                  <div className="relative rounded-2xl backdrop-blur-2xl bg-white/10 border border-white/20 shadow-2xl overflow-hidden w-[180px] sm:w-[220px] md:w-[260px] lg:w-[300px] aspect-[3/2]">
-                    <Image
-                      src={card.src}
-                      alt={card.alt}
-                      fill
-                      className="object-contain opacity-40 transition-all duration-300 group-hover:opacity-80"
-                      priority={i < 3}
-                      sizes="(max-width: 640px) 180px, (max-width: 768px) 220px, (max-width: 1024px) 260px, 300px"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-br from-white/25 via-white/5 to-transparent transition-opacity duration-300 group-hover:opacity-0" />
-                  </div>
-                </motion.div>
-              </motion.div>
-            </div>
+              <GlassBusinessCard variant={card.variant} />
+            </motion.div>
           ))}
         </div>
       </div>
